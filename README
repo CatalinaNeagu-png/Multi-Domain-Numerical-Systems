@@ -1,0 +1,30 @@
+# Multi-Domain Numerical Systems
+
+This project implements computational solutions for three distinct technical domains: Digital Signal Processing (Audio), Numerical Interpolation (Robotics), and Data Analysis (Recommendations).
+
+## 1. Numerical Music (DSP)
+This module handles the generation and processing of audio signals using frequency-domain and time-domain techniques.
+
+### Core Components:
+* **Oscillator & ADSR**: Generates sine wave signals modulated by an **ADSR** (Attack, Decay, Sustain, Release) envelope using linear ramps to simulate natural instrument sounds.
+* **Low-Pass Filter**: A frequency-domain filter that removes components above a specified cutoff. It utilizes the Fast Fourier Transform (**FFT**) for masking and the Inverse FFT (**IFFT**) to return to the time domain.
+* **Reverb Application**: Simulates acoustic environments by convolving an audio signal with an impulse response using the `fftconv` method.
+* **Spectrogram**: Provides time-frequency visualization. It applies a **Hann window** for smoothing and performs sliding FFTs to analyze frequency content over time.
+* **Stereo-to-Mono**: Simplifies multi-channel audio by calculating the arithmetic mean of the stereo channels.
+
+## 2. Robotzii (Numerical Interpolation)
+This module provides mathematical tools for data interpolation, essential for calculating smooth trajectories in robotics.
+
+### Key Algorithms:
+* **Cubic Splines (C2)**: Calculates coefficients for a cubic spline with $C^2$ continuity. It involves solving a linear system (RHS) to find second derivatives and ensures smooth transitions between all data points.
+* **Vandermonde Interpolation**: Generates coefficients for an interpolating polynomial by constructing an $n \times n$ Vandermonde matrix and solving the resulting system.
+* **Numerical Prediction**: Functions `P_spline` and `P_vandermonde` allow for the estimation of Y-values at unknown X-coordinates based on the calculated models.
+
+
+## 3. Recommendations (Data Analysis)
+An implementation of a recommendation engine based on linear algebra and matrix factorization.
+
+### Features:
+* **Preprocessing**: Cleans the dataset by filtering out users with insufficient contributions to improve model reliability.
+* **Singular Value Decomposition (SVD)**: Decomposes the user-item matrix to identify latent themes and reduce dimensionality.
+* **Cosine Similarity**: Measures the distance between vectors to identify and recommend the top "themes" most similar to a user's preferences.

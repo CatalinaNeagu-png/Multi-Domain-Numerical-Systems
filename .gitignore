@@ -1,0 +1,10 @@
+checker/
+
+# Build artifacts
+*.o
+*.out
+*.exe
+
+# Temporary files
+*.tmp
+.DS_Store
